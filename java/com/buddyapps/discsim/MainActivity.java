@@ -99,7 +99,7 @@ public class MainActivity extends Activity {
         slider(form,"Hyzer (+) / anhyzer (−) angle (°)",-35,35,1,0,v->{th.hyzerDeg=v;run();});
         slider(form,"Nose angle vs level flight (°, + = nose up)",-10,10,.5,0,v->{th.noseDeg=v;run();});
         slider(form,"Launch angle (°)",-2,20,.5,th.launchDeg,v->{th.launchDeg=v;run();});
-        slider(form,"Spin (rev/s, 0 = automatic)",0,20,.5,0,v->{th.spinRps=v;run();});
+        slider(form,"Spin (RPM; 0 = automatic ≈ 10 × mph; low 200, pro 1000+)",0,1500,25,0,v->{th.spinRps=v>0?Math.max(v,150)/60.0:0;run();});
         slider(form,"Wind (mph)",0,30,1,0,v->{th.windMph=v;run();});
         slider(form,"Wind from (° — 0 head, 90 right, 180 tail)",0,360,5,0,v->{th.windFromDeg=v;run();});
         slider(form,"Elevation (ft)",0,10000,250,th.elevationFt,v->{th.elevationFt=v;run();});
